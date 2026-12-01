@@ -31,9 +31,24 @@ public class CattleInformationPlanningCattleLookupTests
         Assert.False(belongs);
     }
 
+    [Fact]
+    public async Task CountActiveCattle_CountsTheActivePlacementsOfTheRanch()
+    {
+        var facade = new FakeCattleInformationFacade
+        {
+            Placements = [new CattlePlacementSnapshot(CattleId, null, "Heifer"), new CattlePlacementSnapshot(Guid.NewGuid(), null, "MilkingCow")]
+        };
+
+        var count = await new CattleInformationPlanningCattleLookup(facade).CountActiveCattleAsync(RanchId, CancellationToken.None);
+
+        Assert.Equal(2, count);
+    }
+
     private sealed class FakeCattleInformationFacade : ICattleInformationContextFacade
     {
         public CattleSnapshot? Animal { get; init; }
+
+        public IReadOnlyList<CattlePlacementSnapshot> Placements { get; init; } = [];
 
         public (Guid RanchId, Guid CattleId)? LastQuery { get; private set; }
 
@@ -59,6 +74,6 @@ public class CattleInformationPlanningCattleLookupTests
             throw new NotSupportedException("Planning only looks up animals.");
 
         public Task<IReadOnlyList<CattlePlacementSnapshot>> FindActivePlacementsAsync(Guid ranchId, CancellationToken cancellationToken) =>
-            throw new NotSupportedException("Planning only looks up animals.");
+            Task.FromResult(Placements);
     }
 }
