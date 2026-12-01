@@ -56,7 +56,9 @@ public sealed class HeatIndicatorCalculator
             .Where(sample => sample.Activity >= activityThreshold)
             .Take(MaximumSupportingReadings)
             .ToList();
-        var rose = window.ActivityMean >= activityThreshold
+        // A baseline at rest has a zero threshold, so activity must also rise above it.
+        var rose = window.ActivityMean > normal.ActivityMean
+            && window.ActivityMean >= activityThreshold
             && window.TemperatureMean >= normal.TemperatureMean + criterion.TemperatureRiseC
             && supporting.Count > 0;
         return rose

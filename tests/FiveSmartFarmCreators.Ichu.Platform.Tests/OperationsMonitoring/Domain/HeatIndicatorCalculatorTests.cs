@@ -77,6 +77,17 @@ public class HeatIndicatorCalculatorTests
     }
 
     [Fact]
+    public void Evaluate_WhenTheBaselineIsAtRestAndActivityStaysAtZero_IsNoDeviationDespiteTheTemperature()
+    {
+        var readings = Baseline(38.0, 0, 0, 0, 0, 0, 0, 0);
+        readings.Add(Reading(Now.AddHours(-1), Valid(0), Valid(39.0)));
+
+        var indicator = _calculator.Evaluate(readings, Now, Criterion);
+
+        Assert.Equal(HeatIndicatorStatus.NoDeviation, indicator.Status);
+    }
+
+    [Fact]
     public void Evaluate_IgnoresReadingsWhoseActivityOrTemperatureIsInvalid()
     {
         var readings = Baseline(38.0, 10, 10, 10, 10, 10, 10, 10);
