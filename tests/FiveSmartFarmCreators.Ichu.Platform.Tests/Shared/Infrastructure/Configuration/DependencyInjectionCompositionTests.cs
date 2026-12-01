@@ -153,6 +153,8 @@ public class DependencyInjectionCompositionTests
         Assert.NotNull(services.GetRequiredService<ILivestockOperationQueryService>());
         Assert.NotNull(services.GetRequiredService<IReproductiveHistoryQueryService>());
         Assert.NotNull(services.GetRequiredService<ReproductiveHistoryCalculator>());
+        Assert.NotNull(services.GetRequiredService<IHeatIndicatorQueryService>());
+        Assert.NotNull(services.GetRequiredService<HeatIndicatorCalculator>());
         Assert.NotNull(services.GetRequiredService<IOperationsMonitoringContextFacade>());
     }
 
@@ -183,6 +185,7 @@ public class DependencyInjectionCompositionTests
         Assert.NotNull(ActivatorUtilities.CreateInstance<EdgeGatewaysController>(services));
         Assert.NotNull(ActivatorUtilities.CreateInstance<GeofencesController>(services));
         Assert.NotNull(ActivatorUtilities.CreateInstance<LivestockOperationsController>(services));
+        Assert.NotNull(ActivatorUtilities.CreateInstance<HeatIndicatorController>(services));
         Assert.NotNull(ActivatorUtilities.CreateInstance<MonitoringThresholdsController>(services));
         Assert.NotNull(ActivatorUtilities.CreateInstance<TelemetryController>(services));
     }
