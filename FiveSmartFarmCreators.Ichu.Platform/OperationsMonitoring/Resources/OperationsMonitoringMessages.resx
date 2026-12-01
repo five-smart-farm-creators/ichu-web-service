@@ -234,6 +234,9 @@
   <data name="OperationsMonitoring.ThresholdLifeStageLength" xml:space="preserve">
     <value>A life stage must contain 1 to 40 characters.</value>
   </data>
+  <data name="OperationsMonitoring.HeatDetectionCriterionInvalid" xml:space="preserve">
+    <value>The possible-heat settings are out of range.</value>
+  </data>
   <data name="OperationsMonitoring.ThresholdLevelsInconsistent" xml:space="preserve">
     <value>The Critical range must contain the Warning range of the same life stage and metric.</value>
   </data>
