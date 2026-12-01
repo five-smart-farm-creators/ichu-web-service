@@ -104,4 +104,18 @@ public sealed class PlannedActivity : AggregateRoot
         _followUps.Add(followUp.Value!);
         return followUp;
     }
+
+    /// <summary>
+    /// Counts the animals that still need this activity: its planned animal, or the ranch herd minus the distinct animals already applied.
+    /// </summary>
+    public int PendingCattleCount(int activeRanchCattleCount)
+    {
+        if (CattleId is { } plannedCattleId)
+        {
+            return _applications.Any(application => application.CattleId == plannedCattleId) ? 0 : 1;
+        }
+
+        var appliedCattle = _applications.Select(application => application.CattleId).Distinct().Count();
+        return Math.Max(activeRanchCattleCount - appliedCattle, 0);
+    }
 }
