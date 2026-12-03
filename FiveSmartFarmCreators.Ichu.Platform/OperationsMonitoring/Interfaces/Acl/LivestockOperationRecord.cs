@@ -15,4 +15,5 @@ public record LivestockOperationRecord(
     Guid AuthorId,
     string? Product,
     string? Dose,
-    string? Observation);
+    string? Observation,
+    PregnancyResult? PregnancyResult = null);

@@ -21,6 +21,7 @@ public static class PlanningErrors
     public static readonly Error UtcTimestampRequired = Define("UtcTimestampRequired", EErrorType.Validation);
     public static readonly Error FollowUpDueAtInvalid = Define("FollowUpDueAtInvalid", EErrorType.Validation);
     public static readonly Error CalendarRangeInvalid = Define("CalendarRangeInvalid", EErrorType.Validation);
+    public static readonly Error ReminderLeadTimeInvalid = Define("ReminderLeadTimeInvalid", EErrorType.Validation);
     public static readonly Error WithdrawalDateRangeInvalid = Define("WithdrawalDateRangeInvalid", EErrorType.Validation);
     public static readonly Error NutritionPlanNameRequired = Define("NutritionPlanNameRequired", EErrorType.Validation);
     public static readonly Error NutritionPlanNameTooLong = Define("NutritionPlanNameTooLong", EErrorType.Validation);

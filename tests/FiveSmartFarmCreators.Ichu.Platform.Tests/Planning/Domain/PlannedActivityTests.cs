@@ -94,4 +94,27 @@ public class PlannedActivityTests
         Assert.Equal(activity.Id, followUp.ActivityId);
         Assert.Equal(dueAt, followUp.DueAt);
     }
+
+    [Fact]
+    public void PendingCattleCount_ForAnAnimalActivity_IsZeroOnceTheAnimalIsApplied()
+    {
+        var activity = PlannedActivity.Create(RanchId, null, CattleId, "Deworming", ScheduledAt).Value!;
+        Assert.Equal(1, activity.PendingCattleCount(activeRanchCattleCount: 10));
+
+        activity.RecordApplication(CattleId, ScheduledAt.AddHours(1), null);
+
+        Assert.Equal(0, activity.PendingCattleCount(activeRanchCattleCount: 10));
+    }
+
+    [Fact]
+    public void PendingCattleCount_ForARanchActivity_IsTheHerdMinusTheDistinctAppliedAnimalsWithoutGoingNegative()
+    {
+        var activity = PlannedActivity.Create(RanchId, null, null, "Vaccinate the herd", ScheduledAt).Value!;
+        activity.RecordApplication(CattleId, ScheduledAt, null);
+        activity.RecordApplication(CattleId, ScheduledAt.AddHours(1), null);
+        activity.RecordApplication(OtherCattleId, ScheduledAt.AddHours(2), null);
+
+        Assert.Equal(3, activity.PendingCattleCount(activeRanchCattleCount: 5));
+        Assert.Equal(0, activity.PendingCattleCount(activeRanchCattleCount: 1));
+    }
 }
