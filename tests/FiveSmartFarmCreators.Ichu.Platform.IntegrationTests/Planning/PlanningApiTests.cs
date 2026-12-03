@@ -400,6 +400,49 @@ public sealed class PlanningApiTests(IchuApiFactory factory)
         Assert.Equal("Planning.CampaignNotFound", problem.GetProperty("code").GetString());
     }
 
+    [Fact]
+    public async Task PlanningReminders_ListPendingActivitiesWithTheirCampaignKind()
+    {
+        using var client = factory.CreateClient(TestIdentity.Create());
+        var ranchId = await client.RegisterManagerAsync();
+        var campaignId = (await CreateCampaignAsync(client, ranchId, "Brucellosis vaccination")).GetProperty("id").GetGuid();
+        var cattleId = (await Arrange.RegisterCattleAsync(client, ranchId, "PE-0404")).GetProperty("id").GetGuid();
+        // Whole seconds keep the instant exact after PostgreSQL stores it.
+        var scheduledAt = new DateTimeOffset(DateTime.UtcNow.Date.AddDays(2).AddHours(10), TimeSpan.Zero);
+        using var scheduled = await client.PostJsonAsync($"api/v1/ranches/{ranchId}/planned-activities", new
+        {
+            campaignId,
+            cattleId,
+            title = "Vaccinate heifer",
+            scheduledAt
+        });
+        var activityId = (await scheduled.ReadJsonAsync(HttpStatusCode.Created)).GetProperty("id").GetGuid();
+
+        using var response = await client.GetAsync($"api/v1/ranches/{ranchId}/planning-reminders?leadDays=3");
+
+        var reminder = Assert.Single((await response.ReadJsonAsync(HttpStatusCode.OK)).EnumerateArray());
+        Assert.Equal(activityId, reminder.GetProperty("activityId").GetGuid());
+        Assert.Equal("Vaccinate heifer", reminder.GetProperty("title").GetString());
+        Assert.Equal(campaignId, reminder.GetProperty("campaignId").GetGuid());
+        Assert.Equal("Sanitary", reminder.GetProperty("campaignKind").GetString());
+        Assert.Equal(scheduledAt, reminder.GetProperty("scheduledAt").GetDateTimeOffset());
+        Assert.Equal(1, reminder.GetProperty("pendingCattleCount").GetInt32());
+    }
+
+    [Theory]
+    [InlineData("0")]
+    [InlineData("31")]
+    public async Task PlanningReminders_WithLeadDaysOutsideOneToThirty_ReturnsBadRequest(string leadDays)
+    {
+        using var client = factory.CreateClient(TestIdentity.Create());
+        var ranchId = await client.RegisterManagerAsync();
+
+        using var response = await client.GetAsync($"api/v1/ranches/{ranchId}/planning-reminders?leadDays={leadDays}");
+
+        var problem = await response.ReadJsonAsync(HttpStatusCode.BadRequest);
+        Assert.Equal("Planning.ReminderLeadTimeInvalid", problem.GetProperty("code").GetString());
+    }
+
     private async Task AssertNoActivitiesAsync(Guid ranchId)
     {
         await using var scope = factory.Services.CreateAsyncScope();

@@ -27,6 +27,9 @@ internal sealed class FakeCattleLookup : IPlanningCattleLookup
 
     public Task<bool> CattleBelongsToRanchAsync(Guid ranchId, Guid cattleId, CancellationToken cancellationToken) =>
         Task.FromResult(Members.Contains((ranchId, cattleId)));
+
+    public Task<int> CountActiveCattleAsync(Guid ranchId, CancellationToken cancellationToken) =>
+        Task.FromResult(Members.Count(member => member.RanchId == ranchId));
 }
 
 internal sealed class FakeInterventionLookup : IClinicalInterventionLookup

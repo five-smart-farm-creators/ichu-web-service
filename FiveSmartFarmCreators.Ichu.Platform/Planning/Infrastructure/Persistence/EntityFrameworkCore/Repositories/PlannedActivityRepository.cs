@@ -31,7 +31,9 @@ public sealed class PlannedActivityRepository(AppDbContext context) : IPlannedAc
         DateTimeOffset from,
         DateTimeOffset to,
         CancellationToken cancellationToken) =>
+        // Reminders count the pending animals from the applications, so they are loaded with the period.
         await context.Set<PlannedActivity>()
+            .Include(activity => activity.Applications)
             .AsNoTracking()
             .Where(activity => activity.RanchId == ranchId && activity.ScheduledAt >= from && activity.ScheduledAt <= to)
             .OrderBy(activity => activity.ScheduledAt)

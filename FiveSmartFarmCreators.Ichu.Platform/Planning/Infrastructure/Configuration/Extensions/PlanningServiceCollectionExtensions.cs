@@ -28,6 +28,7 @@ public static class PlanningServiceCollectionExtensions
         services.AddScoped<IClinicalInterventionLookup, OperationsMonitoringClinicalInterventionLookup>();
         services.AddScoped<IPlanningTransaction, PlanningTransaction>();
         services.AddScoped<NutritionPlanScheduler>();
+        services.AddScoped<PlanningReminderPolicy>();
         services.AddScoped<PlanningGuard>();
         services.AddScoped<IPlanningCampaignCommandService, PlanningCampaignCommandService>();
         services.AddScoped<IPlannedActivityCommandService, PlannedActivityCommandService>();
@@ -37,6 +38,7 @@ public static class PlanningServiceCollectionExtensions
         services.AddScoped<IPlannedActivityQueryService, PlannedActivityQueryService>();
         services.AddScoped<IWithdrawalPeriodQueryService, WithdrawalPeriodQueryService>();
         services.AddScoped<INutritionPlanQueryService, NutritionPlanQueryService>();
+        services.AddScoped<IPlanningReminderQueryService, PlanningReminderQueryService>();
         return services;
     }
 }
