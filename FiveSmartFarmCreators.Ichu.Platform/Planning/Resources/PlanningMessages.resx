@@ -30,6 +30,9 @@
   <data name="Planning.CalendarRangeInvalid" xml:space="preserve">
     <value>The calendar end must be on or after its start.</value>
   </data>
+  <data name="Planning.ReminderLeadTimeInvalid" xml:space="preserve">
+    <value>The reminder lead time must be from 1 to 30 days.</value>
+  </data>
   <data name="Planning.WithdrawalDateRangeInvalid" xml:space="preserve">
     <value>The withdrawal period end must be on or after its start.</value>
   </data>

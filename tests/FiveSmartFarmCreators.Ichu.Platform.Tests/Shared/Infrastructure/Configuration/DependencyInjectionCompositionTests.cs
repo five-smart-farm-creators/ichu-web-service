@@ -153,6 +153,8 @@ public class DependencyInjectionCompositionTests
         Assert.NotNull(services.GetRequiredService<ILivestockOperationQueryService>());
         Assert.NotNull(services.GetRequiredService<IReproductiveHistoryQueryService>());
         Assert.NotNull(services.GetRequiredService<ReproductiveHistoryCalculator>());
+        Assert.NotNull(services.GetRequiredService<IHeatIndicatorQueryService>());
+        Assert.NotNull(services.GetRequiredService<HeatIndicatorCalculator>());
         Assert.NotNull(services.GetRequiredService<IOperationsMonitoringContextFacade>());
     }
 
@@ -183,6 +185,7 @@ public class DependencyInjectionCompositionTests
         Assert.NotNull(ActivatorUtilities.CreateInstance<EdgeGatewaysController>(services));
         Assert.NotNull(ActivatorUtilities.CreateInstance<GeofencesController>(services));
         Assert.NotNull(ActivatorUtilities.CreateInstance<LivestockOperationsController>(services));
+        Assert.NotNull(ActivatorUtilities.CreateInstance<HeatIndicatorController>(services));
         Assert.NotNull(ActivatorUtilities.CreateInstance<MonitoringThresholdsController>(services));
         Assert.NotNull(ActivatorUtilities.CreateInstance<TelemetryController>(services));
     }
@@ -204,6 +207,7 @@ public class DependencyInjectionCompositionTests
         Assert.NotNull(services.GetRequiredService<IClinicalInterventionLookup>());
         Assert.NotNull(services.GetRequiredService<IPlanningTransaction>());
         Assert.NotNull(services.GetRequiredService<NutritionPlanScheduler>());
+        Assert.NotNull(services.GetRequiredService<PlanningReminderPolicy>());
         Assert.NotNull(services.GetRequiredService<PlanningGuard>());
         Assert.NotNull(services.GetRequiredService<IPlanningCampaignCommandService>());
         Assert.NotNull(services.GetRequiredService<IPlannedActivityCommandService>());
@@ -213,6 +217,7 @@ public class DependencyInjectionCompositionTests
         Assert.NotNull(services.GetRequiredService<IPlannedActivityQueryService>());
         Assert.NotNull(services.GetRequiredService<IWithdrawalPeriodQueryService>());
         Assert.NotNull(services.GetRequiredService<INutritionPlanQueryService>());
+        Assert.NotNull(services.GetRequiredService<IPlanningReminderQueryService>());
     }
 
     [Fact]
@@ -227,6 +232,7 @@ public class DependencyInjectionCompositionTests
         Assert.NotNull(ActivatorUtilities.CreateInstance<PlanningCalendarController>(services));
         Assert.NotNull(ActivatorUtilities.CreateInstance<WithdrawalPeriodsController>(services));
         Assert.NotNull(ActivatorUtilities.CreateInstance<NutritionPlansController>(services));
+        Assert.NotNull(ActivatorUtilities.CreateInstance<PlanningRemindersController>(services));
     }
 
     [Fact]

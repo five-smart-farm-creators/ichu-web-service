@@ -90,7 +90,8 @@ public class OperationsMonitoringContextFacade(
 
     private static LivestockOperationRecord ToOperationRecord(LivestockOperation operation) =>
         new(operation.Id.Value, operation.RanchId, operation.CattleId, operation.Type, LivestockOperation.IsClinical(operation.Type),
-            operation.OccurredAt, operation.AuthorId, operation.Product, operation.Dose, operation.Observation);
+            operation.OccurredAt, operation.AuthorId, operation.Product, operation.Dose, operation.Observation,
+            operation.Reproductive.PregnancyResult);
 
     private static MonitoringReadingRecord ToRecord(TelemetryReading reading) =>
         new(

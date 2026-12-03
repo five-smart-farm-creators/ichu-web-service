@@ -27,6 +27,9 @@
   <data name="Planning.CalendarRangeInvalid" xml:space="preserve">
     <value>El fin del calendario debe ser igual o posterior al inicio.</value>
   </data>
+  <data name="Planning.ReminderLeadTimeInvalid" xml:space="preserve">
+    <value>El plazo de recordatorio debe ser de 1 a 30 días.</value>
+  </data>
   <data name="Planning.WithdrawalDateRangeInvalid" xml:space="preserve">
     <value>El fin del periodo de retiro debe ser igual o posterior al inicio.</value>
   </data>

@@ -10,4 +10,12 @@ public sealed class CattleInformationPlanningCattleLookup(ICattleInformationCont
     /// <inheritdoc />
     public async Task<bool> CattleBelongsToRanchAsync(Guid ranchId, Guid cattleId, CancellationToken cancellationToken) =>
         await cattleInformation.FindByIdAsync(ranchId, cattleId, cancellationToken) is not null;
+
+    /// <inheritdoc />
+    public async Task<int> CountActiveCattleAsync(Guid ranchId, CancellationToken cancellationToken)
+    {
+        // Placements are listed without an access check, so the caller must have authorized the ranch.
+        var placements = await cattleInformation.FindActivePlacementsAsync(ranchId, cancellationToken);
+        return placements.Count;
+    }
 }
