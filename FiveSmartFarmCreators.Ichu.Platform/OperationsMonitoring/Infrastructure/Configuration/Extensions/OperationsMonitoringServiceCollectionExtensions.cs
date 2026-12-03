@@ -26,6 +26,7 @@ public static class OperationsMonitoringServiceCollectionExtensions
     public static IServiceCollection AddOperationsMonitoring(this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<OperationsMonitoringOptions>(configuration.GetSection(OperationsMonitoringOptions.SectionName));
+        services.Configure<HeatDetectionOptions>(configuration.GetSection(HeatDetectionOptions.SectionName));
         services.TryAddSingleton(TimeProvider.System);
         services.AddHttpContextAccessor();
 
@@ -40,6 +41,7 @@ public static class OperationsMonitoringServiceCollectionExtensions
 
         services.AddScoped<IMonitoringRuleRevisionService, MonitoringRuleRevisionService>();
         services.AddScoped<ReproductiveHistoryCalculator>();
+        services.AddScoped<HeatIndicatorCalculator>();
         services.AddScoped<IMonitoringAccessControl, IamOperationsMonitoringAccessControl>();
 
         services.AddScoped<ITelemetryReadingCommandService, TelemetryReadingCommandService>();
@@ -59,6 +61,7 @@ public static class OperationsMonitoringServiceCollectionExtensions
         services.AddScoped<IEdgeDeviceAssignmentQueryService, EdgeDeviceAssignmentQueryService>();
         services.AddScoped<ILivestockOperationQueryService, LivestockOperationQueryService>();
         services.AddScoped<IReproductiveHistoryQueryService, ReproductiveHistoryQueryService>();
+        services.AddScoped<IHeatIndicatorQueryService, HeatIndicatorQueryService>();
 
         services.AddScoped<ICattleLookup, CattleInformationCattleLookup>();
         services.AddScoped<IDeviceAttributionLookup, IoTAssetsDeviceAttributionLookup>();
