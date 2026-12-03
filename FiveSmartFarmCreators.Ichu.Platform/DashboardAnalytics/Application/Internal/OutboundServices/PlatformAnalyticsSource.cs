@@ -76,12 +76,14 @@ public sealed class PlatformAnalyticsSource(
             .Select(alert => new HealthCaseSnapshot(alert.AlertId, alert.AnimalId, alert.Type, alert.RaisedAt))
             .ToList();
 
-        // Pregnancy confirmations and expected readings have no source yet, so they stay unavailable.
+        // Expected readings have no source yet, so they stay unavailable.
         return new AnalyticsSnapshot(ranchId, period, clock.GetUtcNow(), SourceName,
             PopulationComplete: true, AlertsComplete: true, GeofencesComplete: true, CasesComplete: true,
             options.Value.ConditionIncubationDays, ExpectedReadings: null, animals, readingSnapshots, alertSnapshots, cases)
         {
-            BirthCount = operations.Count(operation => operation.Type == OperationType.Birth)
+            BirthCount = operations.Count(operation => operation.Type == OperationType.Birth),
+            ConfirmedPregnancies = operations.Count(operation =>
+                operation.Type == OperationType.PregnancyDiagnosis && operation.PregnancyResult == PregnancyResult.Pregnant)
         };
     }
 
