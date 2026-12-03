@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Planning: `GET api/v1/ranches/{ranchId}/planning-reminders` lists the planned activities scheduled within the next `leadDays` days (1 to 30, default 3) whose animals still lack an application, with their campaign kind and the number of pending animals; a lead time outside that range returns 400.
+- Dashboard and Analytics: the confirmed pregnancies indicator counts the pregnancy diagnoses with result `Pregnant` recorded in the period, instead of staying unavailable.
 
 ## [0.6.0] - 2026-11-14
 

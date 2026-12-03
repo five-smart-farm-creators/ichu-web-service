@@ -165,7 +165,7 @@ public class PlatformAnalyticsSourceTests
     }
 
     [Fact]
-    public async Task ReadAsync_CarriesTheConfiguredIncubationAndTheClockAndLeavesPregnanciesUnobserved()
+    public async Task ReadAsync_CarriesTheConfiguredIncubationAndTheClockAndLeavesExpectedReadingsUnobserved()
     {
         var source = CreateSource(new FakeCattleInformation(), new FakeOperationsMonitoring());
 
@@ -174,8 +174,21 @@ public class PlatformAnalyticsSourceTests
         Assert.Equal(7, snapshot.ConditionIncubationDays["temperature"]);
         Assert.Equal(Now, snapshot.UpdatedAt);
         Assert.Equal("ichu-platform", snapshot.Source);
-        Assert.Null(snapshot.ConfirmedPregnancies);
         Assert.Null(snapshot.ExpectedReadings);
+    }
+
+    [Fact]
+    public async Task ReadAsync_CountsOnlyPositivePregnancyDiagnoses()
+    {
+        var operations = new FakeOperationsMonitoring();
+        operations.Operations.Add(Operation(OperationType.PregnancyDiagnosis, Day(1), PregnancyResult.Pregnant));
+        operations.Operations.Add(Operation(OperationType.PregnancyDiagnosis, Day(2), PregnancyResult.Open));
+        operations.Operations.Add(Operation(OperationType.Insemination, Day(3)));
+        var source = CreateSource(new FakeCattleInformation(), operations);
+
+        var snapshot = await source.ReadAsync(RanchId, Period, CancellationToken.None);
+
+        Assert.Equal(1, snapshot.ConfirmedPregnancies);
     }
 
     [Fact]
@@ -209,8 +222,8 @@ public class PlatformAnalyticsSourceTests
     private static MonitoringAlertRecord Alert(Guid cattleId, AlertType type, DateTimeOffset raisedAt, DateTimeOffset? cleared) =>
         new(Guid.NewGuid(), cattleId, type, AlertSeverity.Critical, raisedAt, null, cleared);
 
-    private static LivestockOperationRecord Operation(OperationType type, DateTimeOffset occurredAt) =>
-        new(Guid.NewGuid(), RanchId, Alive, type, type is OperationType.Treatment, occurredAt, Guid.NewGuid(), null, null, null);
+    private static LivestockOperationRecord Operation(OperationType type, DateTimeOffset occurredAt, PregnancyResult? pregnancyResult = null) =>
+        new(Guid.NewGuid(), RanchId, Alive, type, type is OperationType.Treatment, occurredAt, Guid.NewGuid(), null, null, null, pregnancyResult);
 
     private sealed class FakeCattleInformation(params HerdMemberSnapshot[] herd) : ICattleInformationContextFacade
     {

@@ -24,7 +24,7 @@ public sealed class DashboardAnalyticsApiTests(IchuApiFactory factory)
         Assert.Equal(0, monitored.GetProperty("value").GetDouble());
         Assert.Equal(1, monitored.GetProperty("denominator").GetInt32());
         Assert.Equal(0, dashboard.GetProperty("mortalityRate").GetProperty("value").GetDouble());
-        Assert.Equal(JsonValueKind.Null, dashboard.GetProperty("confirmedPregnancies").GetProperty("value").ValueKind);
+        Assert.Equal(0, dashboard.GetProperty("confirmedPregnancies").GetProperty("value").GetDouble());
         Assert.Equal(1, dashboard.GetProperty("excludedAnimals").GetInt32());
         Assert.Empty(dashboard.GetProperty("openAlertsByType").EnumerateObject());
     }
