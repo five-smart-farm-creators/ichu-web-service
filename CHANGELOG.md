@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-02
+
 ### Added
 
 - Operations and Monitoring: `GET api/v1/ranches/{ranchId}/cattle/{cattleId}/heat-indicator` reports a possible heat when the activity and body temperature of a female heifer or milking cow rise together over the last 24 hours, against its previous seven days; the result is a hypothesis for professional assessment, and its thresholds come from the `HeatDetection` settings.
